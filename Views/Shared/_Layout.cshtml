@@ -8,12 +8,23 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
+    @{
+        var isHomePage = ViewContext.RouteData.Values["controller"]?.ToString() == "Home"
+            && ViewContext.RouteData.Values["action"]?.ToString() == "Index";
+        var pageContentClass = isHomePage ? "page-content page-content-home" : "container page-content";
+    }
     <header class="site-header">
+        <div class="utility-bar">
+            <div class="container utility-inner">
+                <span>Portaal voor medewerkers</span>
+                <span>Alleen voor intern gebruik</span>
+            </div>
+        </div>
         <nav class="navbar navbar-expand-md">
             <div class="container">
                 <a class="navbar-brand" asp-controller="Home" asp-action="Index">
-                    <span class="brand-mark" aria-hidden="true">G</span>
-                    <span>Gulpener <small>declaraties</small></span>
+                    <img class="brand-logo" src="~/images/cb-logo-darkgreen.svg" asp-append-version="true" alt="Centraal Beheer" />
+                    <span class="brand-context">Declaraties</span>
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation"
                         aria-controls="mainNavigation" aria-expanded="false" aria-label="Navigatie openen">
@@ -22,7 +33,7 @@
                 <div class="collapse navbar-collapse" id="mainNavigation">
                     @if (User.Identity?.IsAuthenticated == true)
                     {
-                        <ul class="navbar-nav ms-md-5 me-auto">
+                        <ul class="navbar-nav primary-nav ms-md-4 me-auto">
                             <li class="nav-item"><a class="nav-link" asp-controller="Expenses" asp-action="Index">Mijn declaraties</a></li>
                             @if (User.IsInRole(UserRoles.Manager))
                             {
@@ -39,19 +50,23 @@
             </div>
         </nav>
     </header>
-    <main class="container page-content">
+    <main class="@pageContentClass">
         @if (TempData["StatusMessage"] is string statusMessage)
         {
-            <div class="alert alert-success" role="status">@statusMessage</div>
+            <div class="container page-alerts">
+                <div class="alert alert-success" role="status">@statusMessage</div>
+            </div>
         }
         @if (TempData["ErrorMessage"] is string errorMessage)
         {
-            <div class="alert alert-danger" role="alert">@errorMessage</div>
+            <div class="container page-alerts">
+                <div class="alert alert-danger" role="alert">@errorMessage</div>
+            </div>
         }
         @RenderBody()
     </main>
     <footer class="site-footer">
-        <div class="container">Declaraties · Alleen voor intern gebruik</div>
+        <div class="container">Gulpener declaraties <span>·</span> Alleen voor intern gebruik</div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
