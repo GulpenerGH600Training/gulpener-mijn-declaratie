@@ -1,0 +1,484 @@
+:root {
+  color-scheme: light;
+  --ink: #203238;
+  --muted: #5d6d70;
+  --green: #245c50;
+  --green-deep: #173d35;
+  --mint: #e4f0e9;
+  --paper: #f5f8f7;
+  --line: #d7e1de;
+  --amber: #805711;
+  --amber-bg: #f5edda;
+  --red: #8d302b;
+  --red-bg: #f7e9e7;
+}
+
+html {
+  min-width: 320px;
+  font-size: 16px;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Aptos", "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+
+a {
+  color: var(--green-deep);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #b47720;
+  outline-offset: 3px;
+}
+
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .navbar {
+  min-height: 76px;
+  padding-block: 0.7rem;
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--green-deep);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.navbar-brand:hover {
+  color: var(--green);
+}
+
+.navbar-brand small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.brand-mark {
+  display: grid;
+  width: 2.45rem;
+  height: 2.45rem;
+  place-items: center;
+  color: #fff;
+  background: var(--green-deep);
+  border-radius: 0.35rem 0.35rem 0.9rem 0.35rem;
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+}
+
+.navbar-nav .nav-link {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus-visible {
+  color: var(--green-deep);
+}
+
+.account-nav {
+  align-items: center;
+}
+
+.account-nav form {
+  margin: 0;
+}
+
+.page-content {
+  flex: 1;
+  width: 100%;
+  padding-top: clamp(2.5rem, 6vw, 5rem);
+  padding-bottom: 5rem;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--green-deep);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+h1 {
+  max-width: 18ch;
+  margin: 0 0 0.65rem;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.08;
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.8rem;
+  color: var(--green);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.welcome {
+  display: grid;
+  min-height: 470px;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.7fr);
+  align-items: center;
+  gap: clamp(2rem, 8vw, 7rem);
+  padding: clamp(1.5rem, 5vw, 4rem) 0;
+}
+
+.welcome-copy {
+  max-width: 600px;
+}
+
+.welcome-copy h1 {
+  max-width: 12ch;
+  font-size: clamp(2.7rem, 6vw, 5.2rem);
+}
+
+.lead-copy {
+  max-width: 42ch;
+  margin: 1.2rem 0 1.8rem;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+.quiet-note {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.welcome-ledger {
+  position: relative;
+  padding: 1.35rem 1.5rem 1rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--green);
+  box-shadow: 14px 14px 0 var(--mint);
+  transform: rotate(1deg);
+}
+
+.ledger-rule {
+  height: 1px;
+  margin-bottom: 0.7rem;
+  background: var(--line);
+}
+
+.ledger-line,
+.ledger-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.ledger-line span,
+.ledger-total span {
+  color: var(--muted);
+}
+
+.ledger-total {
+  margin-inline: -1.5rem;
+  padding: 1rem 1.5rem 0.25rem;
+  border: 0;
+}
+
+.ledger-total strong {
+  color: var(--green);
+}
+
+.btn {
+  min-height: 2.75rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 0.3rem;
+  font-weight: 600;
+}
+
+.btn-primary {
+  color: #fff;
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.btn-primary:hover,
+.btn-primary:active {
+  color: #fff;
+  background: var(--green-deep);
+  border-color: var(--green-deep);
+}
+
+.btn-outline-primary {
+  color: var(--green);
+  border-color: var(--green);
+}
+
+.btn-outline-primary:hover {
+  color: #fff;
+  background: var(--green);
+}
+
+.form-shell {
+  width: min(100%, 470px);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--green);
+}
+
+.form-shell-wide {
+  width: min(100%, 780px);
+}
+
+.form-intro {
+  margin: 0.4rem 0 1.8rem;
+  color: var(--muted);
+}
+
+.form-label {
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  min-height: 2.8rem;
+  border-color: #b9c9c4;
+  border-radius: 0.25rem;
+}
+
+textarea.form-control {
+  min-height: auto;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 0.2rem rgb(36 92 80 / 15%);
+}
+
+.form-text,
+.text-muted {
+  color: var(--muted) !important;
+}
+
+.text-danger,
+.validation-summary {
+  color: var(--red);
+}
+
+.validation-summary ul {
+  margin: 0.5rem 0 1rem;
+  padding-left: 1.2rem;
+}
+
+.form-actions {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.form-actions > form:first-child {
+  margin-right: 0.35rem;
+}
+
+.reject-form {
+  width: min(100%, 450px);
+}
+
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.page-heading .form-intro {
+  margin-bottom: 0;
+}
+
+.claims-table {
+  margin: 0;
+  background: #fff;
+  border-top: 2px solid var(--green);
+}
+
+.claims-table th {
+  padding: 0.85rem 0.8rem;
+  color: var(--muted);
+  background: #edf3f1;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.claims-table td {
+  padding: 0.95rem 0.8rem;
+  border-color: var(--line);
+  vertical-align: middle;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 0.2rem;
+  font-size: 0.82rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.status-pending {
+  color: #624610;
+  background: var(--amber-bg);
+}
+
+.status-approved {
+  color: #205542;
+  background: #e1f0e8;
+}
+
+.status-rejected {
+  color: var(--red);
+  background: var(--red-bg);
+}
+
+.text-link {
+  color: var(--green-deep);
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.empty-state {
+  padding: 2rem 0;
+  border-top: 2px solid var(--green);
+}
+
+.empty-state h2 {
+  margin-bottom: 0.45rem;
+}
+
+.empty-state p {
+  color: var(--muted);
+}
+
+.detail-list {
+  max-width: 800px;
+  margin: 0;
+  background: #fff;
+  border-top: 2px solid var(--green);
+}
+
+.detail-list > div {
+  display: grid;
+  grid-template-columns: minmax(140px, 0.35fr) minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-list dt {
+  color: var(--muted);
+  font-weight: 550;
+}
+
+.detail-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.review-panel,
+.admin-section {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.review-panel > p,
+.admin-section > p {
+  color: var(--muted);
+}
+
+.admin-user-form {
+  margin-top: 1.2rem;
+}
+
+.alert {
+  border-radius: 0.25rem;
+}
+
+.site-footer {
+  padding: 1.25rem 0;
+  color: var(--muted);
+  background: #fff;
+  border-top: 1px solid var(--line);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 767.98px) {
+  .welcome {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-block: 2rem;
+  }
+
+  .welcome-ledger {
+    max-width: 460px;
+    width: calc(100% - 14px);
+    margin: 0 14px 14px 0;
+  }
+
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .claims-table {
+    min-width: 680px;
+  }
+
+  .detail-list > div {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,54 @@
+@model ExpenseClaim
+@{
+    ViewData["Title"] = "Declaratie bekijken";
+}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Declaratie #@Model.Id</p>
+        <h1>@Model.Category</h1>
+        <p class="form-intro">Ingediend op @Model.SubmittedAt.ToLocalTime().ToString("d MMMM yyyy 'om' HH:mm", new System.Globalization.CultureInfo("nl-NL"))</p>
+    </div>
+    <span class="status status-@Model.Status.ToString().ToLowerInvariant()">@Model.Status.ToDutchStatus()</span>
+</div>
+
+<dl class="detail-list">
+    <div><dt>Medewerker</dt><dd>@Model.Employee.DisplayName</dd></div>
+    <div><dt>Datum van uitgave</dt><dd>@Model.ExpenseDate.ToString("d MMMM yyyy", new System.Globalization.CultureInfo("nl-NL"))</dd></div>
+    <div><dt>Bedrag</dt><dd>@Model.Amount.ToString("C", new System.Globalization.CultureInfo("nl-NL"))</dd></div>
+    <div><dt>Omschrijving</dt><dd>@Model.Description</dd></div>
+    <div><dt>Bonnetje</dt><dd><a asp-action="Receipt" asp-route-id="@Model.Id" class="text-link">Bonnetje bekijken</a></dd></div>
+    @if (Model.ReviewedAt is not null)
+    {
+        <div><dt>Beoordeeld door</dt><dd>@Model.Reviewer?.DisplayName · @Model.ReviewedAt.Value.ToLocalTime().ToString("d MMMM yyyy", new System.Globalization.CultureInfo("nl-NL"))</dd></div>
+    }
+    @if (Model.Status == ExpenseStatus.Rejected)
+    {
+        <div><dt>Reden van afwijzing</dt><dd>@Model.RejectionReason</dd></div>
+    }
+</dl>
+
+@if (Model.Status == ExpenseStatus.Pending && User.IsInRole(UserRoles.Manager))
+{
+    <section class="review-panel">
+        <h2>Beoordeling</h2>
+        <p>Controleer het bonnetje en de gegevens voordat je beslist.</p>
+        <div asp-validation-summary="All" class="validation-summary" role="alert"></div>
+        <div class="form-actions">
+            <form asp-action="Review" method="post">
+                <input type="hidden" name="Id" value="@Model.Id" />
+                <input type="hidden" name="Decision" value="@ExpenseStatus.Approved" />
+                <button type="submit" class="btn btn-primary">Goedkeuren</button>
+            </form>
+            <form asp-action="Review" method="post" class="reject-form">
+                <input type="hidden" name="Id" value="@Model.Id" />
+                <input type="hidden" name="Decision" value="@ExpenseStatus.Rejected" />
+                <label for="rejectionReason" class="form-label">Reden voor afwijzing</label>
+                <textarea id="rejectionReason" name="RejectionReason" class="form-control" rows="2" maxlength="1000" required></textarea>
+                <button type="submit" class="btn btn-danger mt-2">Afwijzen</button>
+            </form>
+        </div>
+    </section>
+}
+
+<p class="mt-4"><a asp-action="Index" class="text-link">Terug naar mijn declaraties</a></p>
