@@ -1,0 +1,80 @@
+@using gulpener_mijn_declaratie.Services
+@{
+    var brand = Brand.Current(Context);
+}
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · @brand.Name declaraties</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="theme-@brand.Slug">
+    @{
+        var isHomePage = ViewContext.RouteData.Values["controller"]?.ToString() == "Home"
+            && ViewContext.RouteData.Values["action"]?.ToString() == "Index";
+        var pageContentClass = isHomePage ? "page-content page-content-home" : "container page-content";
+    }
+    <header class="site-header">
+        <div class="utility-bar">
+            <div class="container utility-inner">
+                <span>Portaal voor medewerkers</span>
+                <span>Alleen voor intern gebruik</span>
+            </div>
+        </div>
+        <nav class="navbar navbar-expand-md">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    <img class="brand-logo" src="~/@brand.LogoPath" asp-append-version="true" alt="@brand.Name" />
+                    <span class="brand-context">Declaraties</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation"
+                        aria-controls="mainNavigation" aria-expanded="false" aria-label="Navigatie openen">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavigation">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <ul class="navbar-nav primary-nav ms-md-4 me-auto">
+                            <li class="nav-item"><a class="nav-link" asp-controller="Expenses" asp-action="Index">Mijn declaraties</a></li>
+                            @if (User.IsInRole(UserRoles.Manager))
+                            {
+                                <li class="nav-item"><a class="nav-link" asp-controller="Expenses" asp-action="Pending">Te beoordelen</a></li>
+                            }
+                            @if (User.IsInRole(UserRoles.Administrator))
+                            {
+                                <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Users">Gebruikersbeheer</a></li>
+                            }
+                        </ul>
+                    }
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main class="@pageContentClass">
+        @if (TempData["StatusMessage"] is string statusMessage)
+        {
+            <div class="container page-alerts">
+                <div class="alert alert-success" role="status">@statusMessage</div>
+            </div>
+        }
+        @if (TempData["ErrorMessage"] is string errorMessage)
+        {
+            <div class="container page-alerts">
+                <div class="alert alert-danger" role="alert">@errorMessage</div>
+            </div>
+        }
+        @RenderBody()
+    </main>
+    <footer class="site-footer">
+        <div class="container">@brand.Name declaraties <span>·</span> Alleen voor intern gebruik</div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

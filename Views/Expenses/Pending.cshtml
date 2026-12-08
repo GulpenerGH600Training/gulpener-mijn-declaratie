@@ -1,0 +1,40 @@
+@model IReadOnlyList<ExpenseClaim>
+@{
+    ViewData["Title"] = "Te beoordelen";
+}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Manager</p>
+        <h1>Te beoordelen</h1>
+        <p class="form-intro">Alleen declaraties van medewerkers die aan jou zijn gekoppeld.</p>
+    </div>
+</div>
+@if (Model.Count == 0)
+{
+    <div class="empty-state">
+        <h2>Alles bijgewerkt</h2>
+        <p>Er staan geen declaraties op je te wachten.</p>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table claims-table">
+            <thead><tr><th>Medewerker</th><th>Datum</th><th>Categorie</th><th>Omschrijving</th><th class="text-end">Bedrag</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var claim in Model)
+            {
+                <tr>
+                    <td>@claim.Employee.DisplayName</td>
+                    <td>@claim.ExpenseDate.ToString("d MMM yyyy", new System.Globalization.CultureInfo("nl-NL"))</td>
+                    <td>@claim.Category</td>
+                    <td>@claim.Description</td>
+                    <td class="text-end">@claim.Amount.ToString("C", new System.Globalization.CultureInfo("nl-NL"))</td>
+                    <td><a asp-action="Details" asp-route-id="@claim.Id" class="text-link">Beoordelen</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

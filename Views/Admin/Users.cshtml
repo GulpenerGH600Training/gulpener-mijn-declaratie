@@ -1,0 +1,98 @@
+@model IReadOnlyList<ApplicationUser>
+@{
+    ViewData["Title"] = "Gebruikersbeheer";
+    var managers = ViewBag.Managers as IReadOnlyList<ApplicationUser> ?? Array.Empty<ApplicationUser>();
+    var roles = ViewBag.UserRoles as Dictionary<string, string> ?? new Dictionary<string, string>();
+}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Beheerder</p>
+        <h1>Gebruikersbeheer</h1>
+        <p class="form-intro">Maak accounts aan en koppel medewerkers aan hun manager.</p>
+    </div>
+    <a class="btn btn-outline-primary" asp-action="ExportCsv">Goedgekeurde declaraties exporteren (CSV)</a>
+</div>
+
+@if (ViewBag.ResetLink is string resetLink)
+{
+    <div class="alert alert-warning" role="status">
+        <strong>Wachtwoordlink voor @ViewBag.ResetUser</strong>
+        <p class="mb-1">Deel deze link veilig met de medewerker. De link verloopt volgens de Identity-tokeninstellingen.</p>
+        <input class="form-control" value="@resetLink" readonly aria-label="Wachtwoordherstellink" />
+    </div>
+}
+
+<section class="admin-section">
+    <h2>Account aanmaken</h2>
+    <p>Deel het tijdelijke wachtwoord veilig met de medewerker. De medewerker kan het daarna zelf wijzigen via een beheerder aangevraagde link.</p>
+    <form asp-action="CreateUser" method="post" class="admin-user-form">
+        <div asp-validation-summary="All" class="validation-summary" role="alert"></div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="DisplayName">Naam</label>
+                <input class="form-control" id="DisplayName" name="DisplayName" required maxlength="100" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="Email">E-mailadres</label>
+                <input class="form-control" id="Email" name="Email" type="email" required maxlength="256" autocomplete="off" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="Password">Tijdelijk wachtwoord</label>
+                <input class="form-control" id="Password" name="Password" type="password" required minlength="12" autocomplete="new-password" />
+                <div class="form-text">Minimaal 12 tekens, met hoofdletter, kleine letter, cijfer en leesteken.</div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <label class="form-label" for="Role">Rol</label>
+                <select class="form-select" id="Role" name="Role">
+                    <option value="@UserRoles.Employee">Medewerker</option>
+                    <option value="@UserRoles.Manager">Manager</option>
+                </select>
+            </div>
+            <div class="col-md-3 mb-3">
+                <label class="form-label" for="ManagerId">Manager</label>
+                <select class="form-select" id="ManagerId" name="ManagerId">
+                    <option value="">Niet gekoppeld</option>
+                    @foreach (var manager in managers)
+                    {
+                        <option value="@manager.Id">@manager.DisplayName</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Account aanmaken</button>
+    </form>
+</section>
+
+<section class="admin-section">
+    <h2>Accounts</h2>
+    @if (Model.Count == 0)
+    {
+        <p>Er zijn nog geen accounts.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table claims-table">
+                <thead><tr><th>Naam</th><th>E-mailadres</th><th>Rol</th><th>Manager</th><th>Wachtwoord</th></tr></thead>
+                <tbody>
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        <td>@user.DisplayName</td>
+                        <td>@user.Email</td>
+                        <td>@(roles.TryGetValue(user.Id, out var role) ? role : "")</td>
+                        <td>@user.Manager?.DisplayName</td>
+                        <td>
+                            <form asp-action="PasswordResetLink" method="post">
+                                <input type="hidden" name="userId" value="@user.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">Maak herstel-link</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

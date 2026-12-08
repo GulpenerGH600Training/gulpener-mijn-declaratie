@@ -1,0 +1,45 @@
+@model IReadOnlyList<ExpenseClaim>
+@{
+    ViewData["Title"] = "Mijn declaraties";
+}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Overzicht</p>
+        <h1>Mijn declaraties</h1>
+        <p class="form-intro">Bekijk de status of dien een nieuwe declaratie in.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">Declaratie indienen</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="empty-state">
+        <h2>Nog geen declaraties</h2>
+        <p>Na je eerste indiening verschijnt hier de voortgang.</p>
+        <a asp-action="Create" class="text-link">Start een declaratie</a>
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table claims-table">
+            <thead>
+                <tr><th>Datum</th><th>Categorie</th><th>Omschrijving</th><th class="text-end">Bedrag</th><th>Status</th><th><span class="visually-hidden">Acties</span></th></tr>
+            </thead>
+            <tbody>
+            @foreach (var claim in Model)
+            {
+                <tr>
+                    <td>@claim.ExpenseDate.ToString("d MMM yyyy", new System.Globalization.CultureInfo("nl-NL"))</td>
+                    <td>@claim.Category</td>
+                    <td>@claim.Description</td>
+                    <td class="text-end">@claim.Amount.ToString("C", new System.Globalization.CultureInfo("nl-NL"))</td>
+                    <td><span class="status status-@claim.Status.ToString().ToLowerInvariant()">@claim.Status.ToDutchStatus()</span></td>
+                    <td><a asp-action="Details" asp-route-id="@claim.Id" class="text-link">Bekijken</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
