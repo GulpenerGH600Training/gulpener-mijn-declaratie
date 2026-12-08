@@ -1,13 +1,17 @@
+@using gulpener_mijn_declaratie.Services
+@{
+    var brand = Brand.Current(Context);
+}
 <!DOCTYPE html>
 <html lang="nl">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] · Gulpener declaraties</title>
+    <title>@ViewData["Title"] · @brand.Name declaraties</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
-<body>
+<body class="theme-@brand.Slug">
     @{
         var isHomePage = ViewContext.RouteData.Values["controller"]?.ToString() == "Home"
             && ViewContext.RouteData.Values["action"]?.ToString() == "Index";
@@ -23,7 +27,7 @@
         <nav class="navbar navbar-expand-md">
             <div class="container">
                 <a class="navbar-brand" asp-controller="Home" asp-action="Index">
-                    <img class="brand-logo" src="~/images/cb-logo-darkgreen.svg" asp-append-version="true" alt="Centraal Beheer" />
+                    <img class="brand-logo" src="~/@brand.LogoPath" asp-append-version="true" alt="@brand.Name" />
                     <span class="brand-context">Declaraties</span>
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation"
@@ -66,7 +70,7 @@
         @RenderBody()
     </main>
     <footer class="site-footer">
-        <div class="container">Gulpener declaraties <span>·</span> Alleen voor intern gebruik</div>
+        <div class="container">@brand.Name declaraties <span>·</span> Alleen voor intern gebruik</div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

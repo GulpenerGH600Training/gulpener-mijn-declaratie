@@ -1,3 +1,52 @@
+@font-face {
+  font-family: "Titillium Web";
+  src: url("../fonts/titillium-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: url("../fonts/titillium-semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: url("../fonts/titillium-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("../fonts/open-sans-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("../fonts/open-sans-extrabold.ttf") format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("../fonts/source-sans-pro-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("../fonts/source-sans-pro-black.ttf") format("truetype");
+  font-weight: 900;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --ink: #003615;
@@ -11,6 +60,56 @@
   --mint: #ccf9e1;
   --paper: #fff;
   --line: #ccd7d0;
+  --ledger-shadow: rgb(0 54 21 / 18%);
+  --focus-halo: rgb(0 86 232 / 15%);
+}
+
+.theme-avero {
+  --ink: #333;
+  --muted: #555;
+  --green: #fbe7e4;
+  --green-deep: #555;
+  --trust-blue: #125ba2;
+  --alarming-red: #d4290f;
+  --soft-peach: #fbe7e4;
+  --smart-lime: #e7f8e8;
+  --mint: #e3f0fc;
+  --line: #c8c8c8;
+  --ledger-shadow: rgb(85 85 85 / 18%);
+  --focus-halo: rgb(18 91 162 / 15%);
+  font-family: "Titillium Web", Arial, sans-serif;
+}
+
+.theme-interpolis {
+  --ink: #00334e;
+  --muted: #335c72;
+  --green: #00cac6;
+  --green-deep: #00334e;
+  --trust-blue: #a5006c;
+  --alarming-red: #d20303;
+  --soft-peach: #fce1e1;
+  --smart-lime: #fbb83f;
+  --mint: #d9f7f6;
+  --line: #cdd7dc;
+  --ledger-shadow: rgb(0 51 78 / 18%);
+  --focus-halo: rgb(165 0 108 / 15%);
+  font-family: "Open Sans", "Trebuchet MS", sans-serif;
+}
+
+.theme-interpolis h1,
+.theme-interpolis h2,
+.theme-interpolis h3 {
+  font-family: "Source Sans Pro", "Trebuchet MS", sans-serif;
+}
+
+.theme-interpolis .welcome-visual,
+.theme-interpolis .welcome-ledger,
+.theme-interpolis .form-shell {
+  border-radius: 20px;
+}
+
+.theme-avero .welcome-ledger {
+  border-top-color: #d4290f;
 }
 
 html {
@@ -228,7 +327,7 @@ h2 {
   padding: 1.1rem 1.4rem 0.9rem;
   background: #fff;
   border-top: 5px solid var(--green);
-  box-shadow: 8px 8px 0 rgb(0 54 21 / 18%);
+  box-shadow: 8px 8px 0 var(--ledger-shadow);
 }
 
 .ledger-heading {
@@ -354,7 +453,7 @@ textarea.form-control {
 .form-control:focus,
 .form-select:focus {
   border-color: var(--trust-blue);
-  box-shadow: 0 0 0 0.2rem rgb(0 86 232 / 15%);
+  box-shadow: 0 0 0 0.2rem var(--focus-halo);
 }
 
 .form-text,

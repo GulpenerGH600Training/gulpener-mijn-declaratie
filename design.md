@@ -63,3 +63,19 @@ De bekeken merkgidspagina beschrijft kleuren, niet een officieel lettertype. Beh
 - Interne pagina’s staan op een witte basis met een begrensde inhoudsbreedte. Formulieren blijven compact; tabellen blijven horizontaal scrollbaar op smalle schermen.
 - Lijn content links uit. Gebruik twee kolommen op brede schermen en stapel de introductie op mobiel.
 - Houd focus zichtbaar, respecteer `prefers-reduced-motion` en controleer contrast bij elke nieuwe kleurcombinatie.
+
+## 6. Interpolis
+
+De [Interpolis-merkgids](https://communicatieshop.interpolis.nl/modules/folder/brandguide/default/grouplist.aspx?ItemId=1109) is leidend. Het merk gebruikt Aqua (`#00CAC6`), Staalblauw (`#00334E`) en wit (`#FFFFFF`) als basis. Informatief geel (`#FBB83F`) is functioneel; CTA-paars (`#A5006C`) is voor knoppen en links. Staalblauw op Aqua heeft een contrast van 6,48:1 en wit op CTA-paars 7,46:1. Lichte achtergrondkleuren voor de applicatie zijn afgeleide tinten, geen extra officiële merkkleuren. Zie de [kleurrichtlijn](https://communicatieshop.interpolis.nl/modules/product/DigitalStyleGuide/default/index.aspx?ItemId=6744).
+
+Volgens de [typografierichtlijn](https://communicatieshop.interpolis.nl/modules/product/DigitalStyleGuide/default/index.aspx?ItemId=6745) worden online Source Sans Pro en Open Sans gebruikt; Trebuchet is de technische fallback. De app gebruikt afgeronde tekstvlakken conform de [vormrichtlijn](https://communicatieshop.interpolis.nl/modules/product/DigitalStyleGuide/default/index.aspx?ItemId=6884); de praatwolk is bestemd voor directe commerciële boodschappen. Het basic logo is volgens de [logorichtlijn](https://communicatieshop.interpolis.nl/modules/product/DigitalStyleGuide/default/index.aspx?ItemId=6759) geschikt voor online en interne communicatie.
+
+## 7. Avéro Achmea
+
+De [Avéro-merkgids](https://communicatieshop.averoachmea.nl/modules/product/DigitalStyleGuide/default/index.aspx?ItemId=6811) noemt Coral 500 (`#D4290F`), Cement 500 (`#867860`), Marine 500 (`#125BA2`) en Moss 500 (`#207526`) als primaire kleuren. De app gebruikt Marine voor acties, Coral als accent en lichte Coral- en Marine-tinten voor vlakken. Wit op Marine heeft een contrast van 6,90:1.
+
+Volgens de [lettertyperichtlijn](https://communicatieshop.averoachmea.nl/modules/product/DigitalStyleGuide/default/index.aspx?ItemId=6812) is Titillium Web het merkfont en Arial de technische fallback. Het [kleurenlogo](https://communicatieshop.averoachmea.nl/modules/product/DigitalStyleGuide/default/index.aspx?ItemId=6810) heeft de voorkeur op een witte achtergrond met voldoende vrije ruimte.
+
+## 8. Beschikbaarheid van merkbestanden
+
+De aangeleverde logo's en de merkfonts zijn lokaal aanwezig. Voor Interpolis is het aangeleverde corporate logo met pay-off gebruikt; de merkgids noemt voor online en interne communicatie meestal het basic logo. Vervang dit wanneer een goedgekeurd basic logo beschikbaar is. De fonts worden lokaal aangeboden met hun Open Font License; de beschreven systeemlettertypen blijven technische fallbacks.

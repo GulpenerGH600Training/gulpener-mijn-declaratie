@@ -1,11 +1,12 @@
 @{
     ViewData["Title"] = "Declaraties";
+    var brand = gulpener_mijn_declaratie.Services.Brand.Current(Context);
 }
 
 <section class="home-hero">
     <div class="container welcome">
         <div class="welcome-copy">
-            <p class="eyebrow">Voor medewerkers van Gulpener</p>
+            <p class="eyebrow">Voor medewerkers van @brand.Name</p>
             <h1>Declaraties, helder geregeld.</h1>
             <p class="lead-copy">Dien je kosten in met het bonnetje erbij. Volg daarna eenvoudig de beoordeling.</p>
             @if (User.Identity?.IsAuthenticated == true)

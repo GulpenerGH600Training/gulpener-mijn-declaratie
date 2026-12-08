@@ -19,6 +19,16 @@ public sealed class AccountController(
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Login(LoginViewModel model)
     {
+        if (!string.IsNullOrWhiteSpace(model.ReturnUrl)
+            && (!Url.IsLocalUrl(model.ReturnUrl)
+                || !model.ReturnUrl.StartsWith('/')
+                || !Uri.TryCreate(new Uri("http://localhost"), model.ReturnUrl, out var returnUri)
+                || !PathString.FromUriComponent(returnUri.AbsolutePath)
+                    .StartsWithSegments(Request.PathBase)))
+        {
+            return BadRequest("Ongeldige terugkeerlink.");
+        }
+
         if (!ModelState.IsValid)
         {
             return View(model);
@@ -54,6 +64,14 @@ public sealed class AccountController(
     {
         await signInManager.SignOutAsync();
         return RedirectToAction("Index", "Home");
+    }
+
+    [HttpGet]
+    [AllowAnonymous]
+    public IActionResult AccessDenied()
+    {
+        Response.StatusCode = StatusCodes.Status403Forbidden;
+        return View();
     }
 
     [HttpGet]

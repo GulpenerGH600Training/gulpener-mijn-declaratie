@@ -2,6 +2,12 @@
 
 Interne webapp voor het indienen, beoordelen en exporteren van declaraties.
 
+## Merkvarianten
+
+De merkvariant wordt bepaald door het eerste padsegment: `/centraal-beheer`, `/avero` of `/interpolis`. Alle applicatiepagina's, aanmeld- en herstel-links behouden dit segment. De root, oude ongeprefixte applicatielinks en onbekende merkpaden geven een 404. Statische bestanden blijven ook zonder merkpad beschikbaar.
+
+De varianten delen gebruikers, sessies, rechten en declaraties. Een merkpad is geen scheiding tussen organisaties of gegevens.
+
 ## Functionaliteit
 
 - Medewerkersaccounts worden door een beheerder aangemaakt; er is geen openbare registratie.
